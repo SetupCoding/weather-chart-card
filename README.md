@@ -1,26 +1,42 @@
 <h1 align="center">Weather Chart Card</h1>
 
-# No Longer Maintained
-This repository is no longer maintained. Feel free to fork it if you find it useful.
+> **Maintained fork.** The original [mlamberts78/weather-chart-card](https://github.com/mlamberts78/weather-chart-card)
+> is no longer maintained. This fork keeps the card working and is installed through HACS as a custom repository.
+> All credit for the card goes to Marc Lamberts.
 
-[![Buy me a coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/mlamberts7I)
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue?logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=HZUUW64FRM2J2)
-
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/mlamberts78/weather-chart-card?style=flat-square)](https://github.com/mlamberts78/weather-chart-card/releases/latest)
-![GitHub downloads](https://img.shields.io/github/downloads/mlamberts78/weather-chart-card/total?style=flat-square)
-![GitHub release (latest by SemVer including pre-releases)](https://img.shields.io/github/downloads/mlamberts78/weather-chart-card/latest/total)
-[![HACS Validate](https://github.com/mlamberts78/weather-chart-card/actions/workflows/validate.yaml/badge.svg)](https://github.com/mlamberts78/weather-chart-card/actions/workflows/validate.yaml)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/SetupCoding/weather-chart-card?style=flat-square)](https://github.com/SetupCoding/weather-chart-card/releases/latest)
+[![Validate](https://github.com/SetupCoding/weather-chart-card/actions/workflows/validate.yml/badge.svg)](https://github.com/SetupCoding/weather-chart-card/actions/workflows/validate.yml)
 
 ![weather-chart-card](https://github.com/mlamberts78/weather-chart-card/assets/93537082/bd5b9f6e-4125-4a19-9773-463e6d054bce)
 ![15-days](https://github.com/mlamberts78/weather-chart-card/assets/93537082/f4de6060-7005-4a6d-b1f3-3aa17c856c73)
 
 ## Installation
 
-### HACS
+### HACS (custom repository)
 
-This card is available in HACS (Home Assistant Community Store).
-HACS is a third party community store and is not included in Home Assistant out of the box.
+1. In Home Assistant open **HACS**, then the **⋮** menu → **Custom repositories**.
+2. Repository: `https://github.com/SetupCoding/weather-chart-card`, Type: **Dashboard**, then **Add**.
+3. Open **Weather Chart Card** in HACS and **Download** it. HACS registers the dashboard resource automatically.
+
+If the original card is already installed through HACS, remove it in HACS first: both use the same
+folder (`www/community/weather-chart-card`), so the fork replaces it. Existing `custom:weather-chart-card`
+cards keep working unchanged.
+
+### Releasing an update (fork maintainers)
+
+HACS installs `dist/weather-chart-card.js` from the latest GitHub release, so every change needs a rebuilt
+`dist/` and a new release:
+
+```sh
+npm ci                 # exact dependency versions from package-lock.json
+npm run build          # lint + rollup -> dist/weather-chart-card.js
+# bump "version" in package.json, commit src/ + dist/, push to master
+gh release create V2.4.13 --title V2.4.13 --generate-notes
+```
+
+CI fails if `dist/` does not match a fresh build of `src/`. In Home Assistant the update then shows up under
+**Settings → Updates** (or in HACS) after HACS's next refresh; afterwards reload the browser.
 
 #### Configuration variables:
 
